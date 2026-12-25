@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Niveya — Merry Christmas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #1f0508;
+      font-family: 'Montserrat', sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-elegant {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Cozy Christmas living room wallpaper, floor, and holiday rug */
+    .red-wallpaper {
+      background-color: #540b14;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(255, 196, 110, 0.24) 0%, rgba(42, 4, 9, 0.76) 78%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 18px,
+          rgba(0, 0, 0, 0.14) 18px,
+          rgba(0, 0, 0, 0.14) 36px
+        ),
+        radial-gradient(rgba(212, 175, 55, 0.11) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 36px 100%, 28px 28px;
+    }
+
+    .wood-floor {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          #381a0d 0px,
+          #2c1308 12px,
+          #1c0a04 14px
+        ),
+        linear-gradient(180deg, #2b1207 0%, #170803 100%);
+      box-shadow: inset 0 12px 28px rgba(0, 0, 0, 0.75);
+    }
+
+    .plush-rug {
+      background:
+        radial-gradient(ellipse at center, #7d1522 0%, #520a13 68%, #2e0409 100%);
+      border: 4px double #d4af37;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.7),
+        inset 0 0 24px rgba(255, 210, 130, 0.18);
+    }
+
+    @keyframes bulbGlowWarm {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+
+    .fairy-bulb {
+      animation: bulbGlowWarm 2.4s infinite ease-in-out;
+    }
+
+    @keyframes flickerMain {
+      0%, 100% { transform: scaleY(1) scaleX(1) skewX(-1deg); opacity: 0.95; }
+      25% { transform: scaleY(1.08) scaleX(0.95) skewX(2deg); opacity: 1; }
+      50% { transform: scaleY(0.93) scaleX(1.04) skewX(-2deg); opacity: 0.88; }
+      75% { transform: scaleY(1.06) scaleX(0.97) skewX(1deg); opacity: 0.98; }
+    }
+
+    @keyframes hearthGlowPulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 0.82; transform: scale(1.06); }
+    }
+
+    .flame-anim {
+      transform-origin: bottom center;
+      animation: flickerMain 1.35s infinite ease-in-out;
+    }
+
+    .hearth-glow {
+      animation: hearthGlowPulse 2.1s infinite ease-in-out;
+    }
+
+    /* -------------------------------------------------------
+       PHASE 1: STRICTLY CENTERED TWO-PANEL 3D CARD SPREAD
+       ------------------------------------------------------- */
+    .card-stage {
+      perspective: 2000px;
+      -webkit-perspective: 2000px;
+    }
+
+    .book-spread {
+      position: relative;
+      margin: auto;
+      width: min(92vw, 680px);
+      height: min(72vh, 460px);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(-25%) rotateX(5deg) scale(0.92);
+    }
+
+    .book-spread.is-open {
+      transform: translateX(0%) rotateX(2deg) scale(1);
+    }
+
+    @keyframes closedFloat {
+      0%, 100% { transform: translateX(-25%) rotateX(5deg) translateY(0px) scale(0.92); }
+      50% { transform: translateX(-25%) rotateX(7deg) translateY(-7px) scale(0.92); }
+    }
+
+    .book-spread:not(.is-open) {
+      animation: closedFloat 4.2s ease-in-out infinite;
+    }
+
+    .panel-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      border-radius: 0 18px 18px 0;
+      background: radial-gradient(circle at 50% 45%, #fffdf8 0%, #f6e9d0 100%);
+      box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.65),
+        inset 14px 0 24px rgba(110, 55, 20, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .panel-cover {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 50%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotateY(0deg);
+      z-index: 10;
+      cursor: pointer;
+    }
+
+    .book-spread.is-open .panel-cover {
+      transform: rotateY(-180deg);
+      cursor: default;
+    }
+
+    .cover-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    .cover-front {
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255, 224, 150, 0.18) 0%, transparent 60%),
+        linear-gradient(145deg, #8f0f20 0%, #5c0712 60%, #3b040b 100%);
+      box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(212, 175, 55, 0.48),
+        inset 0 0 28px rgba(0, 0, 0, 0.38);
+    }
+
+    .cover-inside-left {
+      border-radius: 18px 0 0 18px;
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #fdf6e7 0%, #f3e2c4 100%);
+      box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.6),
+        inset -14px 0 24px rgba(100, 50, 20, 0.15);
+    }
+
+    .spine-shadow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 6px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(60, 25, 10, 0.25), rgba(255, 245, 220, 0.4), rgba(60, 25, 10, 0.25));
+      opacity: 0;
+      transition: opacity 0.6s ease 0.4s;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .book-spread.is-open .spine-shadow {
+      opacity: 1;
+    }
+
+    .gold-border-ornate {
+      border: 2px solid rgba(212, 175, 55, 0.8);
+      box-shadow: inset 0 0 0 4px rgba(120, 12, 24, 0.55), inset 0 0 0 5px rgba(212, 175, 55, 0.5);
+    }
+
+    .cream-border-ornate {
+      border: 1.5px solid rgba(196, 154, 46, 0.72);
+      box-shadow: inset 0 0 0 3px rgba(255, 252, 245, 0.9), inset 0 0 0 4px rgba(158, 25, 41, 0.28);
+    }
+
+    .gold-shimmer-text {
+      background: linear-gradient(135deg, #fceabb 0%, #f8d675 45%, #d4af37 80%, #fff4c8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+    }
+
+    /* Scrollable message container with custom thin gold scrollbar */
+    .message-scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding: 6px 8px 18px 6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(196, 154, 46, 0.7) rgba(212, 175, 55, 0.12);
+    }
+
+    .message-scroll-area::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .message-scroll-area::-webkit-scrollbar-track {
+      background: rgba(212, 175, 55, 0.12);
+      border-radius: 999px;
+    }
+
+    .message-scroll-area::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #d4af37, #a67c1e);
+      border-radius: 999px;
+    }
+
+    /* Soft sparkle burst overlay for card open */
+    .sparkle-dot {
+      position: fixed;
+      pointer-events: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fde68a;
+      box-shadow: 0 0 10px 2px #f5c956;
+      z-index: 60;
+      animation: sparkleFly 0.95s ease-out forwards;
+    }
+
+    @keyframes sparkleFly {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.1); opacity: 0; }
+    }
+
+    /* Glowing unlock button pulse */
+    @keyframes giftPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(245, 201, 86, 0.55), 0 8px 26px rgba(0, 0, 0, 0.55);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(245, 201, 86, 0.9), 0 10px 30px rgba(0, 0, 0, 0.65);
+        transform: scale(1.03);
+      }
+    }
+
+    .gift-unlock-pulse {
+      animation: giftPulse 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <main id="room-scene" class="relative w-full h-full red-wallpaper overflow-hidden select-none">
+
+    <!-- Top twinkling fairy string lights -->
+    <div class="absolute top-0 left-0 right-0 h-16 z-10 pointer-events-none">
+      <svg class="w-full h-full" viewBox="0 0 1200 80" preserveAspectRatio="none">
+        <path
+          d="M -10,8 Q 150,56 300,14 Q 450,58 600,14 Q 750,58 900,14 Q 1050,56 1210,8"
+          fill="none"
+          stroke="#261108"
+          stroke-width="2.5"
+        />
+      </svg>
+      <div id="fairy-lights-container" class="absolute inset-0"></div>
+    </div>
+
+    <!-- Frosted snowy night window on the left wall -->
+    <div class="absolute top-[11%] left-[4%] sm:left-[6%] w-[34%] sm:w-[27%] md:w-[24%] h-[36%] sm:h-[40%] z-10 pointer-events-none">
+      <div class="relative w-full h-full rounded-t-xl border-[6px] sm:border-[8px] border-[#3d190b] bg-gradient-to-b from-[#081329] via-[#10254a] to-[#1b3a6b] shadow-[0_12px_30px_rgba(0,0,0,0.65)] overflow-hidden">
+        <div class="absolute top-4 right-5 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#fff5d6] shadow-[0_0_22px_#fff5d6] opacity-90"></div>
+        <div class="absolute top-3 right-3.5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#0c1b38]"></div>
+
+        <svg class="absolute bottom-0 left-0 right-0 w-full h-1/2 opacity-80" viewBox="0 0 200 100" preserveAspectRatio="none">
+          <path d="M0,100 Q50,82 100,90 Q150,80 200,92 L200,100 Z" fill="#dbeafe" />
+          <polygon points="28,92 42,46 56,92" fill="#0b1d36" />
+          <polygon points="52,92 70,34 88,92" fill="#081529" />
+          <polygon points="145,92 162,42 179,92" fill="#0b1d36" />
+        </svg>
+
+        <canvas id="window-snow-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+        <div class="absolute inset-0 shadow-[inset_0_0_24px_rgba(255,255,255,0.35)]"></div>
+        <div class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-1.5 sm:w-2 bg-[#3d190b]"></div>
+        <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1.5 sm:h-2 bg-[#3d190b]"></div>
+      </div>
+      <div class="w-[108%] -ml-[4%] h-3 bg-[#4d210f] rounded-sm shadow-md border-t border-[#6e331b]"></div>
+    </div>
+
+    <!-- Glowing brick & stone fireplace on the right wall -->
+    <div class="absolute bottom-[17%] right-[3%] sm:right-[6%] w-[42%] sm:w-[33%] md:w-[29%] h-[44%] sm:h-[48%] z-10 pointer-events-none flex flex-col items-center justify-end">
+      <div class="hearth-glow absolute -inset-8 bg-[radial-gradient(circle,rgba(255,145,45,0.42)_0%,transparent_70%)] rounded-full"></div>
+
+      <div class="relative w-[108%] h-4 sm:h-5 bg-gradient-to-b from-[#5e2912] to-[#381507] rounded-sm shadow-lg border-t border-[#853e1e] z-20 flex items-center justify-around px-2">
+        <div class="w-1.5 h-3.5 bg-[#fffbeb] rounded-t-xs -mt-4 shadow-[0_-4px_8px_#fde047]"></div>
+        <div class="w-1.5 h-4 bg-[#fffbeb] rounded-t-xs -mt-4 shadow-[0_-4px_8px_#fde047]"></div>
+        <div class="absolute -bottom-9 sm:-bottom-12 left-[14%] flex flex-col items-center">
+          <div class="w-5 sm:w-7 h-2 bg-[#f8fafc] rounded-sm"></div>
+          <div class="w-4 sm:w-6 h-6 sm:h-8 bg-[#b91c1c] rounded-b-lg relative">
+            <div class="absolute bottom-0 -right-1.5 w-3.5 sm:w-4.5 h-2.5 sm:h-3 bg-[#b91c1c] rounded-full"></div>
+          </div>
+        </div>
+        <div class="absolute -bottom-9 sm:-bottom-12 right-[14%] flex flex-col items-center">
+          <div class="w-5 sm:w-7 h-2 bg-[#f8fafc] rounded-sm"></div>
+          <div class="w-4 sm:w-6 h-6 sm:h-8 bg-[#15803d] rounded-b-lg relative">
+            <div class="absolute bottom-0 -left-1.5 w-3.5 sm:w-4.5 h-2.5 sm:h-3 bg-[#15803d] rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative w-full h-[85%] bg-gradient-to-b from-[#6b2119] to-[#45120d] border-x-4 border-[#3b0e0a] flex flex-col items-center justify-end px-4 pt-6 pb-0 shadow-2xl">
+        <div class="relative w-[74%] h-[68%] bg-[#140705] rounded-t-full border-4 border-[#2b0b08] overflow-hidden flex items-end justify-center shadow-[inset_0_8px_22px_rgba(0,0,0,0.95)]">
+          <svg class="w-full h-full" viewBox="0 0 120 100">
+            <path class="flame-anim" d="M 60,24 C 44,48 36,68 46,86 C 54,94 66,94 74,86 C 84,68 76,48 60,24 Z" fill="#f97316" />
+            <path class="flame-anim" style="animation-delay: -0.4s" d="M 46,42 C 34,58 32,74 42,88 L 62,88 C 64,70 56,54 46,42 Z" fill="#ea580c" />
+            <path class="flame-anim" style="animation-delay: -0.8s" d="M 74,40 C 86,56 88,74 78,88 L 58,88 C 56,68 64,52 74,40 Z" fill="#fb923c" />
+            <path class="flame-anim" style="animation-delay: -0.2s" d="M 60,44 C 50,60 48,74 55,86 L 65,86 C 72,74 70,60 60,44 Z" fill="#fde047" />
+            <rect x="26" y="83" width="68" height="9" rx="4" transform="rotate(-6 60 87)" fill="#3b170b" />
+            <rect x="28" y="85" width="64" height="9" rx="4" transform="rotate(7 60 89)" fill="#290e06" />
+            <ellipse cx="60" cy="88" rx="18" ry="3" fill="#fb923c" opacity="0.7" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="w-[112%] h-3.5 sm:h-4 bg-[#3d110c] border-t-2 border-[#7d2a20] rounded-t-sm shadow-lg"></div>
+    </div>
+
+    <!-- Hardwood floor and festive holiday rug -->
+    <div class="absolute bottom-0 left-0 right-0 h-[18%] wood-floor z-10 pointer-events-none flex items-center justify-center">
+      <div class="plush-rug w-[84%] sm:w-[68%] md:w-[56%] h-[68%] rounded-[50%] flex items-center justify-center">
+        <div class="w-[88%] h-[78%] rounded-[50%] border border-[#d4af37]/45"></div>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         PHASE 1 & 2: 3D FOLDING CHRISTMAS CARD LAYER
+         ======================================================= -->
+    <div id="card-phase-layer" class="absolute inset-0 z-30 transition-opacity duration-700">
+      <!-- Warm dimmed focus backdrop when card is open -->
+      <div
+        id="open-backdrop"
+        class="absolute inset-0 bg-[#1a0306]/45 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-700"
+      ></div>
+
+      <!-- Centered 3D Two-Panel Card Stage -->
+      <div class="card-stage relative flex items-center justify-center w-full h-full px-2 sm:px-4">
+        <div id="book-spread" class="book-spread">
+
+          <!-- Center Spine Seam -->
+          <div class="spine-shadow"></div>
+
+          <!-- RIGHT PANEL: Inside Message Page (50% of open spread) -->
+          <div class="panel-right p-2 sm:p-3.5">
+            <div class="cream-border-ornate w-full h-full rounded-xl px-2.5 py-3 sm:px-4 sm:py-4 flex flex-col overflow-hidden">
+              <!-- Header Accent -->
+              <div class="flex flex-col items-center shrink-0 mb-1.5">
+                <svg class="w-9 h-5 sm:w-12 sm:h-6 mb-0.5" viewBox="0 0 120 50" aria-hidden="true">
+                  <path d="M58 25 C44 10, 22 10, 12 24 C24 30, 38 38, 58 25 Z" fill="#1b5e36" stroke="#c49a2e" stroke-width="1.2" />
+                  <path d="M62 25 C76 10, 98 10, 108 24 C96 30, 82 38, 62 25 Z" fill="#1b5e36" stroke="#c49a2e" stroke-width="1.2" />
+                  <circle cx="56" cy="26" r="5" fill="#b91c1c" />
+                  <circle cx="64" cy="26" r="5" fill="#dc2626" />
+                  <circle cx="60" cy="20" r="4.8" fill="#991b1b" />
+                </svg>
+                <p class="text-[8px] sm:text-[10px] uppercase tracking-[0.18em] text-[#8f1626] font-semibold">
+                  &#10022; Season's Greetings &#10022;
+                </p>
+              </div>
+
+              <!-- Scrollable Message Container -->
+              <div id="message-scroll-area" class="message-scroll-area text-center">
+                <p class="font-serif-elegant text-[#3d161b] text-[15px] sm:text-[18px] leading-[1.48] font-medium">
+                  Merry Christmas, Niveya!! &#10084;&#65039; I hope you have a lovely day surrounded by the people you love. Relax, enjoy yourself, eat lots and make lovely memories. I hope 2027 brings you happiness, new opportunities and everything you've been working towards. Keep taking care of yourself and don't be too hard on yourself. Here's to an amazing year ahead.
+                </p>
+
+                <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#c49a2e] to-transparent mx-auto my-3"></div>
+                <p class="font-script text-2xl sm:text-3xl text-[#8f1626] leading-none pb-2">
+                  Warmest Wishes
+                </p>
+              </div>
+
+              <!-- Scroll Down Hint -->
+              <div
+                id="scroll-hint"
+                class="shrink-0 pt-1 text-center text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#9e1929]/80 font-semibold transition-opacity duration-300 pointer-events-none"
+              >
+                Scroll down &darr;
+              </div>
+            </div>
+          </div>
+
+          <!-- HINGED COVER PANEL -->
+          <div
+            id="panel-cover"
+            class="panel-cover"
+            role="button"
+            tabindex="0"
+            aria-label="Open Christmas Card for Niveya"
+          >
+            <!-- FRONT COVER (Visible when closed) -->
+            <div class="cover-face cover-front p-2.5 sm:p-4 flex items-center justify-center">
+              <div class="gold-border-ornate w-full h-full rounded-xl px-3 py-5 sm:px-5 sm:py-7 flex flex-col items-center justify-between text-center">
+                <div class="flex flex-col items-center">
+                  <span class="text-[#f4d27a] text-[8px] sm:text-[11px] uppercase tracking-[0.22em] font-semibold mb-2">
+                    &#10022; Merry Christmas &#10022;
+                  </span>
+
+                  <svg class="w-14 h-9 sm:w-20 sm:h-12 drop-shadow-md" viewBox="0 0 140 80" aria-hidden="true">
+                    <path d="M68 42 C46 18, 20 18, 8 38 C24 46, 44 58, 68 42 Z" fill="#18603a" stroke="#e5c158" stroke-width="2" />
+                    <path d="M72 42 C94 18, 120 18, 132 38 C116 46, 96 58, 72 42 Z" fill="#18603a" stroke="#e5c158" stroke-width="2" />
+                    <path d="M70 40 L70 12" stroke="#e5c158" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7" />
+                    <circle cx="63" cy="42" r="7" fill="#dc2626" stroke="#f8d675" stroke-width="1.2" />
+                    <circle cx="77" cy="42" r="7" fill="#b91c1c" stroke="#f8d675" stroke-width="1.2" />
+                    <circle cx="70" cy="32" r="6.5" fill="#ef4444" stroke="#f8d675" stroke-width="1.2" />
+                  </svg>
+                </div>
+
+                <div class="my-1">
+                  <h1 class="font-script gold-shimmer-text text-[42px] sm:text-[60px] md:text-[68px] leading-[1.08] py-1">
+                    For Niveya
+                  </h1>
+                  <div class="mx-auto mt-1.5 w-20 sm:w-28 h-[1.5px] bg-gradient-to-r from-transparent via-[#e5c158] to-transparent"></div>
+                </div>
+
+                <div class="flex flex-col items-center space-y-1">
+                  <p class="font-serif-elegant italic text-[#fceabb]/90 text-xs sm:text-base tracking-wide">
+                    A little note just for you
+                  </p>
+                  <p class="text-[#f4d27a]/80 text-[8px] sm:text-[10px] uppercase tracking-[0.2em]">
+                    2026 &bull; 2027
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- INSIDE LEFT PANEL (Visible when opened) -->
+            <div class="cover-face cover-inside-left p-2 sm:p-3.5 flex items-center justify-center">
+              <div class="cream-border-ornate w-full h-full rounded-xl px-2.5 py-4 sm:px-5 sm:py-6 flex flex-col items-center justify-center text-center">
+                <svg class="w-24 h-24 sm:w-32 sm:h-32 mb-2 sm:mb-3 drop-shadow-sm" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="38" fill="none" stroke="#185c37" stroke-width="12" stroke-dasharray="10 6" />
+                  <circle cx="60" cy="60" r="38" fill="none" stroke="#247a4b" stroke-width="7" stroke-dasharray="6 10" />
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#d4af37" stroke-width="1.2" opacity="0.7" />
+                  <circle cx="60" cy="22" r="4" fill="#dc2626" />
+                  <circle cx="98" cy="60" r="4" fill="#dc2626" />
+                  <circle cx="60" cy="98" r="4" fill="#dc2626" />
+                  <circle cx="22" cy="60" r="4" fill="#dc2626" />
+                  <circle cx="34" cy="34" r="3.2" fill="#f8d675" />
+                  <circle cx="86" cy="34" r="3.2" fill="#f8d675" />
+                  <circle cx="34" cy="86" r="3.2" fill="#f8d675" />
+                  <circle cx="86" cy="86" r="3.2" fill="#f8d675" />
+                  <path d="M60 22 C48 12, 38 18, 44 28 C50 32, 56 28, 60 22 Z" fill="#b91c1c" />
+                  <path d="M60 22 C72 12, 82 18, 76 28 C70 32, 64 28, 60 22 Z" fill="#dc2626" />
+                  <circle cx="60" cy="22" r="4" fill="#991b1b" />
+                </svg>
+
+                <p class="font-script text-3xl sm:text-4xl text-[#8f1626] leading-tight">
+                  For Niveya
+                </p>
+                <div class="w-12 sm:w-16 h-[1px] bg-[#c49a2e]/70 my-2"></div>
+                <p class="font-serif-elegant italic text-[#6e2f36] text-xs sm:text-base leading-snug max-w-[160px]">
+                  Wishing you warmth &amp; joy
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Top-right Close Card button shown ONLY when card is open -->
+      <button
+        id="close-card-btn"
+        type="button"
+        class="hidden pointer-events-auto absolute top-11 sm:top-12 right-3 sm:right-5 z-50 text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-[#fceabb] hover:text-white bg-[#24060a]/88 hover:bg-[#3d0a11]/95 backdrop-blur-md border border-[#d4af37]/60 px-3.5 py-2 rounded-full shadow-lg transition cursor-pointer"
+      >
+        &#10005; Close card for a surprise
+      </button>
+    </div>
+
+    <!-- =======================================================
+         PHASE 3: 3D GIFT BOX & KAWAII BUNNY LAYER
+         ======================================================= -->
+    <div id="gift-phase-layer" class="hidden absolute inset-0 z-30 opacity-0 transition-opacity duration-700" style="touch-action: none;">
+      <div id="three-container" class="absolute inset-0 cursor-grab active:cursor-grabbing" style="touch-action: none;"></div>
+      <canvas id="fallback-2d-canvas" class="hidden absolute inset-0 w-full h-full cursor-pointer"></canvas>
+
+      <!-- Top-right Replay Gift button (shown after opening box) -->
+      <button
+        id="replay-btn"
+        type="button"
+        class="hidden pointer-events-auto absolute top-11 sm:top-12 right-3 sm:right-5 z-50 text-[11px] uppercase tracking-[0.14em] text-[#fceabb] hover:text-white bg-[#24060a]/85 hover:bg-[#3d0a11]/95 backdrop-blur-md border border-[#d4af37]/50 px-3.5 py-1.5 rounded-full shadow-lg transition cursor-pointer"
+      >
+        &#8634; Replay
+      </button>
+
+      <!-- Celebration banner shown after opening the gift box -->
+      <div id="bunny-banner" class="pointer-events-none absolute top-11 sm:top-14 left-1/2 -translate-x-1/2 z-50 text-center opacity-0 -translate-y-3 transition-all duration-700 w-[90%] max-w-md">
+        <div class="inline-block bg-[#26060b]/82 backdrop-blur-md border border-[#d4af37]/55 px-5 py-2 sm:px-6 sm:py-2.5 rounded-2xl shadow-2xl">
+          <p class="font-script text-2xl sm:text-4xl text-[#fceabb] leading-none drop-shadow">
+            Merry Christmas, Niveya!
+          </p>
+          <p class="text-[10px] sm:text-xs text-[#f9a8d4] tracking-[0.16em] uppercase mt-1 font-semibold">
+            &#10022; A Cozy Little Friend for Niveya &#10022;
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gentle falling snow overlay -->
+    <canvas id="room-snow-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+    <!-- SHARED BOTTOM INSTRUCTION PILL & CONTEXT BUTTONS -->
+    <div class="pointer-events-none absolute bottom-4 sm:bottom-6 left-0 right-0 z-50 flex flex-col items-center justify-center px-4">
+      <div
+        id="instruction-pill"
+        class="pointer-events-auto flex items-center space-x-2.5 bg-[#24060a]/90 backdrop-blur-md border border-[#d4af37]/60 px-5 py-2.5 rounded-full shadow-[0_10px_28px_rgba(0,0,0,0.65)] transition-all duration-300 cursor-pointer"
+      >
+        <span id="step-dot" class="w-2.5 h-2.5 rounded-full bg-[#f5c956] animate-pulse shrink-0"></span>
+        <span id="instruction-text" class="text-xs sm:text-sm tracking-[0.07em] uppercase text-[#fceabb] font-semibold text-center">
+          Tap the card to read it
+        </span>
+      </div>
+
+      <!-- Phase 2 Unlock Button (hidden until card is closed after being read) -->
+      <button
+        id="open-gift-btn"
+        type="button"
+        class="hidden pointer-events-auto mt-3 flex items-center space-x-2 bg-gradient-to-r from-[#b4831a] via-[#f4c44e] to-[#b4831a] text-[#2c060b] border border-[#fff3c4]/90 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-[0.08em] uppercase transition-all duration-300 cursor-pointer gift-unlock-pulse"
+      >
+        <span class="text-base leading-none">&#127873;</span>
+        <span>Tap to open your gift</span>
+      </button>
+
+      <!-- Phase 3 Carrot Button (shown only after gift box lid opens) -->
+      <button
+        id="give-carrot-btn"
+        type="button"
+        class="hidden pointer-events-auto mt-2.5 flex items-center space-x-2 bg-gradient-to-r from-[#ea580c] via-[#f97316] to-[#ea580c] hover:from-[#fb923c] hover:to-[#f97316] active:scale-95 text-white border border-[#fde68a]/70 px-5 py-2 rounded-full shadow-[0_8px_24px_rgba(234,88,12,0.5)] text-xs sm:text-sm font-semibold tracking-[0.08em] uppercase transition-all duration-200 cursor-pointer"
+      >
+        <span class="text-base leading-none">&#129365;</span>
+        <span>Tap to give carrots</span>
+      </button>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      /* -------------------------------------------------------
+         1. POPULATE WARM FAIRY LIGHT BULBS ALONG TOP WIRE
+         ------------------------------------------------------- */
+      var lightsContainer = document.getElementById('fairy-lights-container');
+      var bulbColors = ['#fde047', '#fb923c', '#f87171', '#fef08a', '#4ade80'];
+      var bulbCount = 19;
+
+      if (lightsContainer) {
+        lightsContainer.innerHTML = '';
+        for (var i = 0; i < bulbCount; i++) {
+          var pct = (i + 0.5) / bulbCount;
+          var xPercent = pct * 100;
+          var wave = Math.sin(pct * Math.PI * 4);
+          var yPx = 14 + Math.abs(wave) * 26;
+          var color = bulbColors[i % bulbColors.length];
+
+          var bulb = document.createElement('div');
+          bulb.className = 'fairy-bulb absolute w-2.5 h-3.5 sm:w-3 sm:h-4 rounded-full';
+          bulb.style.left = 'calc(' + xPercent + '% - 5px)';
+          bulb.style.top = yPx + 'px';
+          bulb.style.backgroundColor = color;
+          bulb.style.boxShadow = '0 0 10px 3px ' + color;
+          bulb.style.animationDelay = ((i * 0.23) % 2.4) + 's';
+          lightsContainer.appendChild(bulb);
+        }
+      }
+
+      /* -------------------------------------------------------
+         2. SOFT SOUND SYNTHESIZER (Web Audio API)
+         ------------------------------------------------------- */
+      var audioCtx = null;
+      function playSoundEffect(type) {
+        try {
+          if (!audioCtx) {
+            var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          var now = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+
+          if (type === 'card-open') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.28);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.05, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+          } else if (type === 'card-close') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(659.25, now);
+            osc.frequency.exponentialRampToValueAtTime(440, now + 0.24);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.05, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+          } else if (type === 'untie') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.28);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.06, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+          } else if (type === 'unwrap') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(620, now + 0.22);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.07, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+          } else if (type === 'open') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.exponentialRampToValueAtTime(1046.5, now + 0.42);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.08, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+          } else if (type === 'hop') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.14);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.045, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+          } else if (type === 'nibble') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(690, now + 0.07);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.035, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+          }
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.8);
+        } catch (e) {
+          // Ignore audio restrictions
+        }
+      }
+
+      /* -------------------------------------------------------
+         3. WINDOW & ROOM FALLING SNOW CANVASES
+         ------------------------------------------------------- */
+      (function initWindowSnow() {
+        var canvas = document.getElementById('window-snow-canvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        var flakes = [];
+
+        function resize() {
+          canvas.width = canvas.offsetWidth || 240;
+          canvas.height = canvas.offsetHeight || 260;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        for (var i = 0; i < 40; i++) {
+          flakes.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.2 + 1,
+            vy: Math.random() * 0.9 + 0.4,
+            vx: (Math.random() - 0.5) * 0.45,
+            a: Math.random() * 0.65 + 0.3
+          });
+        }
+
+        function loop() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (var j = 0; j < flakes.length; j++) {
+            var f = flakes[j];
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(f.y * 0.02) * 0.2;
+            if (f.y > canvas.height) {
+              f.y = -4;
+              f.x = Math.random() * canvas.width;
+            }
+            if (f.x > canvas.width) f.x = 0;
+            if (f.x < 0) f.x = canvas.width;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, ' + f.a + ')';
+            ctx.fill();
+          }
+          requestAnimationFrame(loop);
+        }
+        loop();
+      })();
+
+      (function initRoomSnow() {
+        var canvas = document.getElementById('room-snow-canvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        var flakes = [];
+
+        function resize() {
+          canvas.width = window.innerWidth || 800;
+          canvas.height = window.innerHeight || 600;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        for (var i = 0; i < 50; i++) {
+          flakes.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.6 + 1.2,
+            vy: Math.random() * 0.95 + 0.45,
+            vx: (Math.random() - 0.5) * 0.55,
+            phase: Math.random() * Math.PI * 2,
+            a: Math.random() * 0.45 + 0.25
+          });
+        }
+
+        function loop() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (var j = 0; j < flakes.length; j++) {
+            var f = flakes[j];
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(f.y * 0.015 + f.phase) * 0.35;
+            if (f.y > canvas.height + 8) {
+              f.y = -8;
+              f.x = Math.random() * canvas.width;
+            }
+            if (f.x > canvas.width + 8) f.x = -8;
+            if (f.x < -8) f.x = canvas.width + 8;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 252, 245, ' + f.a + ')';
+            ctx.fill();
+          }
+          requestAnimationFrame(loop);
+        }
+        loop();
+      })();
+
+      /* -------------------------------------------------------
+         4. PHASE 1 & 2: 3D CARD CONTROLLER
+         ------------------------------------------------------- */
+      var appPhase = 'card'; // 'card' | 'gift'
+      var hasReadCard = false;
+      var cardIsOpen = false;
+
+      var cardPhaseLayer = document.getElementById('card-phase-layer');
+      var giftPhaseLayer = document.getElementById('gift-phase-layer');
+      var bookSpread = document.getElementById('book-spread');
+      var panelCover = document.getElementById('panel-cover');
+      var openBackdrop = document.getElementById('open-backdrop');
+      var closeCardBtn = document.getElementById('close-card-btn');
+      var messageScrollArea = document.getElementById('message-scroll-area');
+      var scrollHint = document.getElementById('scroll-hint');
+
+      var instructionPill = document.getElementById('instruction-pill');
+      var instructionText = document.getElementById('instruction-text');
+      var openGiftBtn = document.getElementById('open-gift-btn');
+      var giveCarrotBtn = document.getElementById('give-carrot-btn');
+      var bunnyBanner = document.getElementById('bunny-banner');
+      var replayBtn = document.getElementById('replay-btn');
+
+      var container = document.getElementById('three-container');
+      var fallbackCanvas = document.getElementById('fallback-2d-canvas');
+
+      function spawnCardSparkles() {
+        var cx = window.innerWidth / 2;
+        var cy = window.innerHeight / 2;
+        for (var i = 0; i < 20; i++) {
+          var dot = document.createElement('div');
+          dot.className = 'sparkle-dot';
+          var angle = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.35;
+          var dist = 80 + Math.random() * 140;
+          dot.style.left = cx + 'px';
+          dot.style.top = cy + 'px';
+          dot.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+          dot.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+          document.body.appendChild(dot);
+          (function (el) {
+            setTimeout(function () {
+              if (el.parentNode) el.parentNode.removeChild(el);
+            }, 980);
+          })(dot);
+        }
+      }
+
+      function updateScrollHint() {
+        if (!messageScrollArea || !scrollHint) return;
+        if (messageScrollArea.scrollTop > 12) {
+          scrollHint.style.opacity = '0';
+        } else {
+          var canScroll = messageScrollArea.scrollHeight > messageScrollArea.clientHeight + 4;
+          scrollHint.style.opacity = canScroll ? '1' : '0';
+        }
+      }
+
+      if (messageScrollArea) {
+        messageScrollArea.addEventListener('scroll', function (e) {
+          e.stopPropagation();
+          updateScrollHint();
+        });
+        messageScrollArea.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
+        messageScrollArea.addEventListener('pointerdown', function (e) {
+          e.stopPropagation();
+        });
+        messageScrollArea.addEventListener('touchstart', function (e) {
+          e.stopPropagation();
+        }, { passive: true });
+        messageScrollArea.addEventListener('touchmove', function (e) {
+          e.stopPropagation();
+        }, { passive: true });
+      }
+
+      function setCardState(open) {
+        cardIsOpen = open;
+        if (cardIsOpen) {
+          hasReadCard = true;
+          bookSpread.classList.add('is-open');
+          openBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+          openBackdrop.classList.add('opacity-100');
+          closeCardBtn.classList.remove('hidden');
+          openGiftBtn.classList.add('hidden');
+          instructionText.textContent = 'Tap to close the card for a surprise';
+          playSoundEffect('card-open');
+          spawnCardSparkles();
+          setTimeout(updateScrollHint, 150);
+        } else {
+          bookSpread.classList.remove('is-open');
+          openBackdrop.classList.add('opacity-0', 'pointer-events-none');
+          openBackdrop.classList.remove('opacity-100');
+          closeCardBtn.classList.add('hidden');
+          playSoundEffect('card-close');
+
+          if (hasReadCard) {
+            instructionText.textContent = 'A surprise is waiting below!';
+            openGiftBtn.classList.remove('hidden');
+          } else {
+            instructionText.textContent = 'Tap the card to read it';
+          }
+        }
+      }
+
+      panelCover.addEventListener('click', function () {
+        if (appPhase === 'card' && !cardIsOpen) {
+          setCardState(true);
+        }
+      });
+
+      panelCover.addEventListener('keydown', function (e) {
+        if (appPhase === 'card' && (e.key === 'Enter' || e.key === ' ') && !cardIsOpen) {
+          e.preventDefault();
+          setCardState(true);
+        }
+      });
+
+      closeCardBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (appPhase === 'card' && cardIsOpen) {
+          setCardState(false);
+        }
+      });
+
+      instructionPill.addEventListener('click', function () {
+        if (appPhase === 'card') {
+          setCardState(!cardIsOpen);
+        }
+      });
+
+      window.addEventListener('resize', updateScrollHint);
+
+      /* -------------------------------------------------------
+         5. PHASE 3: TRANSITION & 3D GIFT BOX INITIALIZATION
+         ------------------------------------------------------- */
+      var giftSceneInitialized = false;
+      var currentStep = 0;
+
+      function updateGiftInstructionUI() {
+        if (appPhase !== 'gift') return;
+        if (currentStep === 0) {
+          instructionText.textContent = 'Tap to untie the bow tie';
+          giveCarrotBtn.classList.add('hidden');
+          bunnyBanner.classList.add('opacity-0', '-translate-y-3');
+          replayBtn.classList.add('hidden');
+        } else if (currentStep === 1) {
+          instructionText.textContent = 'Swipe across the box to remove the wrap';
+          giveCarrotBtn.classList.add('hidden');
+        } else if (currentStep === 2) {
+          instructionText.textContent = 'Tap to open the box';
+          giveCarrotBtn.classList.add('hidden');
+        } else if (currentStep === 3) {
+          instructionText.textContent = 'Drag to spin \u2022 Tap bunny or give carrots';
+          giveCarrotBtn.classList.remove('hidden');
+          bunnyBanner.classList.remove('opacity-0', '-translate-y-3');
+          replayBtn.classList.remove('hidden');
+        }
+      }
+
+      openGiftBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (appPhase === 'gift') return;
+        appPhase = 'gift';
+        openGiftBtn.classList.add('hidden');
+        closeCardBtn.classList.add('hidden');
+        cardPhaseLayer.classList.add('opacity-0', 'pointer-events-none');
+
+        giftPhaseLayer.classList.remove('hidden');
+        // Force reflow so fade-in transitions smoothly
+        void giftPhaseLayer.offsetWidth;
+        giftPhaseLayer.classList.remove('opacity-0');
+        giftPhaseLayer.classList.add('opacity-100');
+
+        setTimeout(function () {
+          cardPhaseLayer.classList.add('hidden');
+        }, 720);
+
+        updateGiftInstructionUI();
+        playSoundEffect('open');
+
+        if (!giftSceneInitialized) {
+          giftSceneInitialized = true;
+          if (!initThreeScene()) {
+            initFallback2D();
+          }
+        }
+      });
+
+      /* -------------------------------------------------------
+         6. THREE.JS 3D GIFT BOX & KAWAII BUNNY SCENE
+         ------------------------------------------------------- */
+      function initThreeScene() {
+        if (typeof THREE === 'undefined' || !container) return false;
+
+        var renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        } catch (err) {
+          return false;
+        }
+
+        var width = Math.max(1, container.clientWidth || window.innerWidth);
+        var height = Math.max(1, container.clientHeight || window.innerHeight);
+
+        var scene = new THREE.Scene();
+
+        var isNarrow = width < 540;
+        var closedCamPos = new THREE.Vector3(0, 3.05, isNarrow ? 10.6 : 9.4);
+        var closedLookAt = new THREE.Vector3(0, 0.25, 0);
+
+        var openCamPos = new THREE.Vector3(0, 2.48, isNarrow ? 7.95 : 7.05);
+        var openLookAt = new THREE.Vector3(0, 0.72, 0);
+
+        var currentCamPos = closedCamPos.clone();
+        var currentLookAt = closedLookAt.clone();
+
+        var camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+        camera.position.copy(currentCamPos);
+        camera.lookAt(currentLookAt);
+
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.18;
+        renderer.domElement.style.touchAction = 'none';
+        renderer.domElement.style.display = 'block';
+
+        container.innerHTML = '';
+        container.appendChild(renderer.domElement);
+
+        // Warm holiday lighting
+        var ambientLight = new THREE.AmbientLight(0xffe8cc, 1.05);
+        scene.add(ambientLight);
+
+        var keyLight = new THREE.DirectionalLight(0xfff1d6, 1.35);
+        keyLight.position.set(4.5, 8.5, 6.5);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 1024;
+        keyLight.shadow.mapSize.height = 1024;
+        keyLight.shadow.camera.near = 1;
+        keyLight.shadow.camera.far = 26;
+        var shadowExtent = 5;
+        keyLight.shadow.camera.left = -shadowExtent;
+        keyLight.shadow.camera.right = shadowExtent;
+        keyLight.shadow.camera.top = shadowExtent;
+        keyLight.shadow.camera.bottom = -shadowExtent;
+        scene.add(keyLight);
+
+        var hearthWarmLight = new THREE.PointLight(0xff8c2b, 1.75, 14);
+        hearthWarmLight.position.set(4.2, 1.4, 1.2);
+        scene.add(hearthWarmLight);
+
+        var fillLight = new THREE.DirectionalLight(0xffd6e7, 0.55);
+        fillLight.position.set(-5, 4, 4);
+        scene.add(fillLight);
+
+        var shadowPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(10, 10),
+          new THREE.ShadowMaterial({ opacity: 0.28 })
+        );
+        shadowPlane.rotation.x = -Math.PI / 2;
+        shadowPlane.position.y = -0.69;
+        shadowPlane.receiveShadow = true;
+        scene.add(shadowPlane);
+
+        var stageRoot = new THREE.Group();
+        stageRoot.position.set(0, 0, 0.35);
+        stageRoot.rotation.y = -0.34;
+        scene.add(stageRoot);
+
+        function createFestiveWrapTexture() {
+          var c = document.createElement('canvas');
+          c.width = 512;
+          c.height = 512;
+          var ctx = c.getContext('2d');
+
+          var grad = ctx.createLinearGradient(0, 0, 512, 512);
+          grad.addColorStop(0, '#0f5c35');
+          grad.addColorStop(0.5, '#0a4527');
+          grad.addColorStop(1, '#3b0912');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 512, 512);
+
+          ctx.strokeStyle = 'rgba(245, 200, 86, 0.18)';
+          ctx.lineWidth = 2;
+          for (var i = -512; i < 1024; i += 64) {
+            ctx.beginPath();
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i + 512, 512);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(i + 512, 0);
+            ctx.lineTo(i, 512);
+            ctx.stroke();
+          }
+
+          for (var gx = 32; gx < 512; gx += 64) {
+            for (var gy = 32; gy < 512; gy += 64) {
+              if (((gx + gy) / 64) % 2 === 0) {
+                ctx.save();
+                ctx.translate(gx, gy);
+                ctx.strokeStyle = 'rgba(252, 224, 130, 0.56)';
+                ctx.lineWidth = 1.6;
+                for (var a = 0; a < 3; a++) {
+                  ctx.rotate(Math.PI / 3);
+                  ctx.beginPath();
+                  ctx.moveTo(-9, 0);
+                  ctx.lineTo(9, 0);
+                  ctx.stroke();
+                }
+                ctx.restore();
+              } else {
+                ctx.save();
+                ctx.translate(gx, gy);
+                ctx.fillStyle = '#d62839';
+                ctx.beginPath();
+                ctx.arc(-3, 2, 3.3, 0, Math.PI * 2);
+                ctx.arc(3, 2, 3.3, 0, Math.PI * 2);
+                ctx.arc(0, -2.5, 3.3, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              }
+            }
+          }
+
+          var tex = new THREE.CanvasTexture(c);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(2, 2);
+          tex.needsUpdate = true;
+          return tex;
+        }
+
+        function createGiftTagTexture() {
+          var c = document.createElement('canvas');
+          c.width = 512;
+          c.height = 256;
+          var ctx = c.getContext('2d');
+
+          ctx.fillStyle = '#fff9eb';
+          ctx.fillRect(0, 0, 512, 256);
+
+          ctx.strokeStyle = '#c99626';
+          ctx.lineWidth = 12;
+          ctx.strokeRect(14, 14, 484, 228);
+
+          ctx.strokeStyle = '#9e1929';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(26, 26, 460, 204);
+
+          ctx.fillStyle = '#9e1929';
+          ctx.font = 'bold 26px Montserrat, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('\u2726 MERRY CHRISTMAS \u2726', 256, 78);
+
+          ctx.fillStyle = '#5c141d';
+          ctx.font = 'italic 82px "Great Vibes", cursive, Georgia, serif';
+          ctx.fillText('For Niveya', 256, 172);
+
+          var tex = new THREE.CanvasTexture(c);
+          tex.needsUpdate = true;
+          return tex;
+        }
+
+        var wrapTex = createFestiveWrapTexture();
+        var tagTex = createGiftTagTexture();
+
+        var wrapMat = new THREE.MeshStandardMaterial({
+          map: wrapTex,
+          roughness: 0.42,
+          metalness: 0.14
+        });
+
+        var velvetMat = new THREE.MeshStandardMaterial({
+          color: 0x8f0d1c,
+          roughness: 0.84,
+          metalness: 0.04
+        });
+
+        var innerVelvetMat = new THREE.MeshStandardMaterial({
+          color: 0x4d050e,
+          roughness: 0.92,
+          metalness: 0.0
+        });
+
+        var goldRibbonMat = new THREE.MeshStandardMaterial({
+          color: 0xf4c44e,
+          emissive: 0x4a3104,
+          emissiveIntensity: 0.22,
+          roughness: 0.28,
+          metalness: 0.78
+        });
+
+        /* A. CRIMSON VELVET BOX BASE & HINGED LID */
+        var boxGroup = new THREE.Group();
+        stageRoot.add(boxGroup);
+
+        var boxW = 2.0;
+        var boxH = 1.38;
+        var boxD = 2.0;
+        var wallT = 0.09;
+
+        var baseBottom = new THREE.Mesh(
+          new THREE.BoxGeometry(boxW, wallT, boxD),
+          velvetMat
+        );
+        baseBottom.position.y = -boxH / 2 + wallT / 2;
+        baseBottom.receiveShadow = true;
+        baseBottom.castShadow = true;
+        boxGroup.add(baseBottom);
+
+        var frontWall = new THREE.Mesh(
+          new THREE.BoxGeometry(boxW, boxH, wallT),
+          velvetMat
+        );
+        frontWall.position.set(0, 0, boxD / 2 - wallT / 2);
+        frontWall.castShadow = true;
+        frontWall.receiveShadow = true;
+        boxGroup.add(frontWall);
+
+        var backWall = new THREE.Mesh(
+          new THREE.BoxGeometry(boxW, boxH, wallT),
+          velvetMat
+        );
+        backWall.position.set(0, 0, -boxD / 2 + wallT / 2);
+        backWall.castShadow = true;
+        backWall.receiveShadow = true;
+        boxGroup.add(backWall);
+
+        var leftWall = new THREE.Mesh(
+          new THREE.BoxGeometry(wallT, boxH, boxD - wallT * 2),
+          velvetMat
+        );
+        leftWall.position.set(-boxW / 2 + wallT / 2, 0, 0);
+        leftWall.castShadow = true;
+        leftWall.receiveShadow = true;
+        boxGroup.add(leftWall);
+
+        var rightWall = new THREE.Mesh(
+          new THREE.BoxGeometry(wallT, boxH, boxD - wallT * 2),
+          velvetMat
+        );
+        rightWall.position.set(boxW / 2 - wallT / 2, 0, 0);
+        rightWall.castShadow = true;
+        rightWall.receiveShadow = true;
+        boxGroup.add(rightWall);
+
+        var innerFloor = new THREE.Mesh(
+          new THREE.BoxGeometry(boxW - wallT * 2, 0.05, boxD - wallT * 2),
+          innerVelvetMat
+        );
+        innerFloor.position.y = -boxH / 2 + wallT + 0.025;
+        boxGroup.add(innerFloor);
+
+        var lidPivot = new THREE.Group();
+        lidPivot.position.set(0, boxH / 2, -boxD / 2);
+        boxGroup.add(lidPivot);
+
+        var lidW = boxW + 0.12;
+        var lidH = 0.34;
+        var lidD = boxD + 0.12;
+
+        var lidTop = new THREE.Mesh(
+          new THREE.BoxGeometry(lidW, 0.08, lidD),
+          velvetMat
+        );
+        lidTop.position.set(0, lidH - 0.04, lidD / 2);
+        lidTop.castShadow = true;
+        lidPivot.add(lidTop);
+
+        var lidFront = new THREE.Mesh(
+          new THREE.BoxGeometry(lidW, lidH, 0.08),
+          velvetMat
+        );
+        lidFront.position.set(0, lidH / 2, lidD - 0.04);
+        lidFront.castShadow = true;
+        lidPivot.add(lidFront);
+
+        var lidBack = new THREE.Mesh(
+          new THREE.BoxGeometry(lidW, lidH, 0.08),
+          velvetMat
+        );
+        lidBack.position.set(0, lidH / 2, 0.04);
+        lidBack.castShadow = true;
+        lidPivot.add(lidBack);
+
+        var lidLeft = new THREE.Mesh(
+          new THREE.BoxGeometry(0.08, lidH, lidD),
+          velvetMat
+        );
+        lidLeft.position.set(-lidW / 2 + 0.04, lidH / 2, lidD / 2);
+        lidLeft.castShadow = true;
+        lidPivot.add(lidLeft);
+
+        var lidRight = new THREE.Mesh(
+          new THREE.BoxGeometry(0.08, lidH, lidD),
+          velvetMat
+        );
+        lidRight.position.set(lidW / 2 - 0.04, lidH / 2, lidD / 2);
+        lidRight.castShadow = true;
+        lidPivot.add(lidRight);
+
+        /* B. 100% FLUSH WRAPPING PAPER SHELL & GOLD RIBBONS */
+        var wrapGroup = new THREE.Group();
+        stageRoot.add(wrapGroup);
+
+        var wrapBottomY = -boxH / 2;
+        var wrapTopY = boxH / 2 + lidH;
+        var wrapHeight = wrapTopY - wrapBottomY;
+        var wrapCenterY = (wrapBottomY + wrapTopY) / 2;
+
+        var wrapOuter = new THREE.Mesh(
+          new THREE.BoxGeometry(lidW + 0.016, wrapHeight, lidD + 0.016),
+          wrapMat
+        );
+        wrapOuter.position.set(0, wrapCenterY, 0);
+        wrapOuter.castShadow = true;
+        wrapOuter.receiveShadow = true;
+        wrapGroup.add(wrapOuter);
+
+        var goldTrimMat = new THREE.MeshStandardMaterial({
+          color: 0xe5b842,
+          roughness: 0.35,
+          metalness: 0.72
+        });
+
+        var trimPositions = [wrapBottomY + 0.02, wrapTopY - 0.02];
+        for (var tIdx = 0; tIdx < trimPositions.length; tIdx++) {
+          var band = new THREE.Mesh(
+            new THREE.BoxGeometry(lidW + 0.026, 0.04, lidD + 0.026),
+            goldTrimMat
+          );
+          band.position.set(0, trimPositions[tIdx], 0);
+          wrapGroup.add(band);
+        }
+
+        var ribbonWidth = 0.28;
+
+        var ribbonNorthSouth = new THREE.Mesh(
+          new THREE.BoxGeometry(ribbonWidth, wrapHeight + 0.006, lidD + 0.032),
+          goldRibbonMat
+        );
+        ribbonNorthSouth.position.set(0, wrapCenterY, 0);
+        ribbonNorthSouth.castShadow = true;
+        wrapGroup.add(ribbonNorthSouth);
+
+        var ribbonEastWest = new THREE.Mesh(
+          new THREE.BoxGeometry(lidW + 0.032, wrapHeight + 0.006, ribbonWidth),
+          goldRibbonMat
+        );
+        ribbonEastWest.position.set(0, wrapCenterY, 0);
+        ribbonEastWest.castShadow = true;
+        wrapGroup.add(ribbonEastWest);
+
+        /* C. SCULPTED GOLD BOW + STATIONARY "FOR NIVEYA" TAG */
+        var bowGroup = new THREE.Group();
+        bowGroup.position.set(0, wrapTopY, 0);
+        stageRoot.add(bowGroup);
+
+        var loopGeo = new THREE.TorusGeometry(0.32, 0.075, 16, 28);
+
+        for (var bIdx = 0; bIdx < 6; bIdx++) {
+          var angle = (bIdx / 6) * Math.PI * 2;
+          var loopMesh = new THREE.Mesh(loopGeo, goldRibbonMat);
+          loopMesh.scale.set(1.15, 0.72, 0.72);
+          loopMesh.position.set(Math.cos(angle) * 0.27, 0.14, Math.sin(angle) * 0.27);
+          loopMesh.rotation.set(0.35, -angle, Math.PI / 2.4);
+          loopMesh.castShadow = true;
+          bowGroup.add(loopMesh);
+        }
+
+        for (var ibIdx = 0; ibIdx < 4; ibIdx++) {
+          var innerAngle = (ibIdx / 4) * Math.PI * 2 + Math.PI / 4;
+          var innerLoop = new THREE.Mesh(loopGeo, goldRibbonMat);
+          innerLoop.scale.set(0.85, 0.62, 0.62);
+          innerLoop.position.set(Math.cos(innerAngle) * 0.17, 0.25, Math.sin(innerAngle) * 0.17);
+          innerLoop.rotation.set(-0.28, -innerAngle, Math.PI / 3);
+          innerLoop.castShadow = true;
+          bowGroup.add(innerLoop);
+        }
+
+        var bowKnot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.14, 20, 20),
+          goldRibbonMat
+        );
+        bowKnot.scale.set(1.15, 0.95, 1.15);
+        bowKnot.position.set(0, 0.18, 0);
+        bowKnot.castShadow = true;
+        bowGroup.add(bowKnot);
+
+        var tailGeo = new THREE.BoxGeometry(0.16, 0.03, 0.56);
+        var tailLeft = new THREE.Mesh(tailGeo, goldRibbonMat);
+        tailLeft.position.set(-0.34, 0.04, 0.28);
+        tailLeft.rotation.set(0.22, 0.55, -0.18);
+        tailLeft.castShadow = true;
+        bowGroup.add(tailLeft);
+
+        var tailRight = new THREE.Mesh(tailGeo, goldRibbonMat);
+        tailRight.position.set(0.34, 0.04, 0.28);
+        tailRight.rotation.set(0.22, -0.55, 0.18);
+        tailRight.castShadow = true;
+        bowGroup.add(tailRight);
+
+        var tagHolder = new THREE.Group();
+        tagHolder.position.set(0.14, 0.18, 0.42);
+        tagHolder.rotation.set(-0.18, 0.22, -0.06);
+        bowGroup.add(tagHolder);
+
+        var tagBoard = new THREE.Mesh(
+          new THREE.BoxGeometry(0.84, 0.42, 0.03),
+          new THREE.MeshStandardMaterial({
+            map: tagTex,
+            roughness: 0.48,
+            metalness: 0.08
+          })
+        );
+        tagBoard.castShadow = true;
+        tagHolder.add(tagBoard);
+
+        var tagGoldRim = new THREE.Mesh(
+          new THREE.BoxGeometry(0.86, 0.44, 0.015),
+          goldRibbonMat
+        );
+        tagGoldRim.position.z = -0.014;
+        tagHolder.add(tagGoldRim);
+
+        /* D. KAWAII PLUSH 3D BUNNY WITH PASTEL PINK BOW TIE */
+        var bunnyGroup = new THREE.Group();
+        bunnyGroup.visible = false;
+        bunnyGroup.scale.set(0.01, 0.01, 0.01);
+        bunnyGroup.position.set(0, -0.45, 0);
+        stageRoot.add(bunnyGroup);
+
+        var bunnySpinGroup = new THREE.Group();
+        bunnyGroup.add(bunnySpinGroup);
+
+        var bunnyBodyPivot = new THREE.Group();
+        bunnySpinGroup.add(bunnyBodyPivot);
+
+        var plushFurMat = new THREE.MeshStandardMaterial({
+          color: 0xfffaf5,
+          roughness: 0.78,
+          metalness: 0.02
+        });
+
+        var innerEarPinkMat = new THREE.MeshStandardMaterial({
+          color: 0xffb3cd,
+          roughness: 0.72,
+          metalness: 0.02
+        });
+
+        var blushPinkMat = new THREE.MeshStandardMaterial({
+          color: 0xff8fb3,
+          roughness: 0.65,
+          metalness: 0.02
+        });
+
+        var pinkBowMat = new THREE.MeshStandardMaterial({
+          color: 0xff7eb3,
+          emissive: 0x3b091d,
+          emissiveIntensity: 0.14,
+          roughness: 0.34,
+          metalness: 0.18
+        });
+
+        var eyeGlossMat = new THREE.MeshStandardMaterial({
+          color: 0x1d1318,
+          roughness: 0.12,
+          metalness: 0.25
+        });
+
+        var catchlightMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+        var torsoMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.56, 36, 32),
+          plushFurMat
+        );
+        torsoMesh.scale.set(1.04, 1.06, 0.96);
+        torsoMesh.position.set(0, 0.42, 0);
+        torsoMesh.castShadow = true;
+        torsoMesh.receiveShadow = true;
+        bunnyBodyPivot.add(torsoMesh);
+
+        var footGeo = new THREE.SphereGeometry(0.21, 24, 20);
+        var leftFoot = new THREE.Mesh(footGeo, plushFurMat);
+        leftFoot.scale.set(0.95, 0.68, 1.38);
+        leftFoot.position.set(-0.27, -0.02, 0.24);
+        leftFoot.castShadow = true;
+        bunnyBodyPivot.add(leftFoot);
+
+        var rightFoot = new THREE.Mesh(footGeo, plushFurMat);
+        rightFoot.scale.set(0.95, 0.68, 1.38);
+        rightFoot.position.set(0.27, -0.02, 0.24);
+        rightFoot.castShadow = true;
+        bunnyBodyPivot.add(rightFoot);
+
+        var pawGeo = new THREE.SphereGeometry(0.145, 22, 18);
+        var leftPaw = new THREE.Mesh(pawGeo, plushFurMat);
+        leftPaw.scale.set(0.95, 1.05, 0.95);
+        leftPaw.position.set(-0.36, 0.46, 0.38);
+        leftPaw.castShadow = true;
+        bunnyBodyPivot.add(leftPaw);
+
+        var rightPaw = new THREE.Mesh(pawGeo, plushFurMat);
+        rightPaw.scale.set(0.95, 1.05, 0.95);
+        rightPaw.position.set(0.36, 0.46, 0.38);
+        rightPaw.castShadow = true;
+        bunnyBodyPivot.add(rightPaw);
+
+        var tailPivot = new THREE.Group();
+        tailPivot.position.set(0, 0.28, -0.52);
+        bunnyBodyPivot.add(tailPivot);
+
+        var tailMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.21, 24, 20),
+          plushFurMat
+        );
+        tailMesh.position.set(0, 0.04, -0.06);
+        tailMesh.castShadow = true;
+        tailPivot.add(tailMesh);
+
+        var neckBowGroup = new THREE.Group();
+        neckBowGroup.position.set(0, 0.92, 0.44);
+        neckBowGroup.rotation.x = 0.12;
+        bunnyBodyPivot.add(neckBowGroup);
+
+        var bowWingGeo = new THREE.SphereGeometry(0.15, 22, 18);
+        var bowLeftWing = new THREE.Mesh(bowWingGeo, pinkBowMat);
+        bowLeftWing.scale.set(1.28, 0.85, 0.52);
+        bowLeftWing.position.set(-0.16, 0, 0);
+        bowLeftWing.rotation.z = 0.14;
+        bowLeftWing.castShadow = true;
+        neckBowGroup.add(bowLeftWing);
+
+        var bowRightWing = new THREE.Mesh(bowWingGeo, pinkBowMat);
+        bowRightWing.scale.set(1.28, 0.85, 0.52);
+        bowRightWing.position.set(0.16, 0, 0);
+        bowRightWing.rotation.z = -0.14;
+        bowRightWing.castShadow = true;
+        neckBowGroup.add(bowRightWing);
+
+        var bowCenterKnot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.085, 18, 16),
+          pinkBowMat
+        );
+        bowCenterKnot.scale.set(1.05, 1.15, 0.85);
+        bowCenterKnot.position.set(0, 0, 0.03);
+        neckBowGroup.add(bowCenterKnot);
+
+        var headGroup = new THREE.Group();
+        headGroup.position.set(0, 1.24, 0.04);
+        bunnyBodyPivot.add(headGroup);
+
+        var headMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.54, 36, 32),
+          plushFurMat
+        );
+        headMesh.scale.set(1.12, 0.98, 1.02);
+        headMesh.castShadow = true;
+        headMesh.receiveShadow = true;
+        headGroup.add(headMesh);
+
+        var eyeGeo = new THREE.SphereGeometry(0.082, 20, 18);
+        var leftEye = new THREE.Mesh(eyeGeo, eyeGlossMat);
+        leftEye.scale.set(0.95, 1.18, 0.55);
+        leftEye.position.set(-0.21, 0.06, 0.49);
+        headGroup.add(leftEye);
+
+        var rightEye = new THREE.Mesh(eyeGeo, eyeGlossMat);
+        rightEye.scale.set(0.95, 1.18, 0.55);
+        rightEye.position.set(0.21, 0.06, 0.49);
+        headGroup.add(rightEye);
+
+        var catchGeo = new THREE.SphereGeometry(0.028, 12, 12);
+        var leftCatch = new THREE.Mesh(catchGeo, catchlightMat);
+        leftCatch.position.set(-0.185, 0.095, 0.52);
+        headGroup.add(leftCatch);
+
+        var rightCatch = new THREE.Mesh(catchGeo, catchlightMat);
+        rightCatch.position.set(0.235, 0.095, 0.52);
+        headGroup.add(rightCatch);
+
+        var blushGeo = new THREE.SphereGeometry(0.095, 18, 14);
+        var leftBlush = new THREE.Mesh(blushGeo, blushPinkMat);
+        leftBlush.scale.set(1.25, 0.72, 0.35);
+        leftBlush.position.set(-0.31, -0.07, 0.45);
+        headGroup.add(leftBlush);
+
+        var rightBlush = new THREE.Mesh(blushGeo, blushPinkMat);
+        rightBlush.scale.set(1.25, 0.72, 0.35);
+        rightBlush.position.set(0.31, -0.07, 0.45);
+        headGroup.add(rightBlush);
+
+        var noseMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.052, 16, 14),
+          innerEarPinkMat
+        );
+        noseMesh.scale.set(1.25, 0.85, 0.85);
+        noseMesh.position.set(0, -0.04, 0.54);
+        headGroup.add(noseMesh);
+
+        var smileCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.075, -0.11, 0.52),
+          new THREE.Vector3(-0.03, -0.145, 0.54),
+          new THREE.Vector3(0, -0.12, 0.545),
+          new THREE.Vector3(0.03, -0.145, 0.54),
+          new THREE.Vector3(0.075, -0.11, 0.52)
+        ]);
+        var smileMesh = new THREE.Mesh(
+          new THREE.TubeGeometry(smileCurve, 18, 0.015, 8, false),
+          new THREE.MeshStandardMaterial({ color: 0x7a3b4e, roughness: 0.6 })
+        );
+        headGroup.add(smileMesh);
+
+        var leftEarPivot = new THREE.Group();
+        leftEarPivot.position.set(-0.24, 0.41, -0.02);
+        leftEarPivot.rotation.set(0.14, 0.08, 0.24);
+        headGroup.add(leftEarPivot);
+
+        var rightEarPivot = new THREE.Group();
+        rightEarPivot.position.set(0.24, 0.41, -0.02);
+        rightEarPivot.rotation.set(0.14, -0.08, -0.24);
+        headGroup.add(rightEarPivot);
+
+        var outerEarGeo = new THREE.SphereGeometry(0.155, 24, 24);
+        var innerEarGeo = new THREE.SphereGeometry(0.092, 20, 20);
+
+        var leftOuterEar = new THREE.Mesh(outerEarGeo, plushFurMat);
+        leftOuterEar.scale.set(0.88, 2.35, 0.58);
+        leftOuterEar.position.set(0, 0.31, 0);
+        leftOuterEar.castShadow = true;
+        leftEarPivot.add(leftOuterEar);
+
+        var leftInnerEar = new THREE.Mesh(innerEarGeo, innerEarPinkMat);
+        leftInnerEar.scale.set(0.82, 2.15, 0.35);
+        leftInnerEar.position.set(0, 0.31, 0.055);
+        leftEarPivot.add(leftInnerEar);
+
+        var rightOuterEar = new THREE.Mesh(outerEarGeo, plushFurMat);
+        rightOuterEar.scale.set(0.88, 2.35, 0.58);
+        rightOuterEar.position.set(0, 0.31, 0);
+        rightOuterEar.castShadow = true;
+        rightEarPivot.add(rightOuterEar);
+
+        var rightInnerEar = new THREE.Mesh(innerEarGeo, innerEarPinkMat);
+        rightInnerEar.scale.set(0.82, 2.15, 0.35);
+        rightInnerEar.position.set(0, 0.31, 0.055);
+        rightEarPivot.add(rightInnerEar);
+
+        /* E. REALISTIC 3D CARROT */
+        var carrotGroup = new THREE.Group();
+        carrotGroup.visible = false;
+        scene.add(carrotGroup);
+
+        function createCarrotTexture() {
+          var cc = document.createElement('canvas');
+          cc.width = 256;
+          cc.height = 256;
+          var cctx = cc.getContext('2d');
+
+          var grad = cctx.createLinearGradient(0, 0, 0, 256);
+          grad.addColorStop(0, '#ff8826');
+          grad.addColorStop(0.55, '#f2650d');
+          grad.addColorStop(1, '#d84a04');
+          cctx.fillStyle = grad;
+          cctx.fillRect(0, 0, 256, 256);
+
+          cctx.strokeStyle = 'rgba(125, 34, 0, 0.22)';
+          cctx.lineWidth = 2.5;
+          for (var y = 20; y < 245; y += 22) {
+            cctx.beginPath();
+            cctx.moveTo(0, y);
+            cctx.quadraticCurveTo(128, y + (y % 44 === 0 ? 4 : -4), 256, y);
+            cctx.stroke();
+          }
+
+          var tex = new THREE.CanvasTexture(cc);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          tex.needsUpdate = true;
+          return tex;
+        }
+
+        var carrotTex = createCarrotTexture();
+        var carrotBodyMat = new THREE.MeshStandardMaterial({
+          map: carrotTex,
+          color: 0xff8c2b,
+          emissive: 0x3b1200,
+          emissiveIntensity: 0.14,
+          roughness: 0.48,
+          metalness: 0.03
+        });
+        var carrotLeafMat = new THREE.MeshStandardMaterial({
+          color: 0x24a148,
+          roughness: 0.56,
+          metalness: 0.02
+        });
+
+        var carrotHeight = 0.68;
+        var carrotMaxRadius = 0.165;
+        var carrotProfile = [];
+        var profileSteps = 18;
+        for (var pIdx = 0; pIdx <= profileSteps; pIdx++) {
+          var t = pIdx / profileSteps;
+          var py = (t - 0.5) * carrotHeight;
+          var radius = t === 0
+            ? 0.002
+            : carrotMaxRadius * Math.pow(t, 0.72) * (1 - 0.035 * Math.sin(t * Math.PI * 5));
+          carrotProfile.push(new THREE.Vector2(radius, py));
+        }
+
+        var carrotBody = new THREE.Mesh(
+          new THREE.LatheGeometry(carrotProfile, 28),
+          carrotBodyMat
+        );
+        carrotBody.castShadow = true;
+        carrotGroup.add(carrotBody);
+
+        var carrotCrown = new THREE.Mesh(
+          new THREE.SphereGeometry(carrotMaxRadius * 0.94, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.5),
+          carrotBodyMat
+        );
+        carrotCrown.scale.set(1, 0.35, 1);
+        carrotCrown.position.set(0, carrotHeight * 0.5 - 0.008, 0);
+        carrotGroup.add(carrotCrown);
+
+        var leafGeo = new THREE.ConeGeometry(0.055, 0.25, 10);
+        var frondAngles = [
+          { tiltX: 0.22, tiltZ: 0.34, yOff: 0.09 },
+          { tiltX: -0.18, tiltZ: -0.32, yOff: 0.095 },
+          { tiltX: 0.32, tiltZ: -0.12, yOff: 0.1 },
+          { tiltX: -0.26, tiltZ: 0.14, yOff: 0.09 }
+        ];
+        for (var fIdx = 0; fIdx < frondAngles.length; fIdx++) {
+          var fSpec = frondAngles[fIdx];
+          var frondPivot = new THREE.Group();
+          frondPivot.position.set(0, carrotHeight * 0.5 + 0.01, 0);
+          frondPivot.rotation.set(fSpec.tiltX, 0, fSpec.tiltZ);
+
+          var leaf = new THREE.Mesh(leafGeo, carrotLeafMat);
+          leaf.position.set(0, fSpec.yOff, 0);
+          leaf.castShadow = true;
+          frondPivot.add(leaf);
+          carrotGroup.add(frondPivot);
+        }
+
+        /* F. SPARKLES & FLOATING HEARTS */
+        var sparkleCount = 48;
+        var sparkleGeo = new THREE.BufferGeometry();
+        var sparklePositions = new Float32Array(sparkleCount * 3);
+        var sparkleVelocities = [];
+
+        for (var sIdx = 0; sIdx < sparkleCount; sIdx++) {
+          sparklePositions[sIdx * 3] = 0;
+          sparklePositions[sIdx * 3 + 1] = -20;
+          sparklePositions[sIdx * 3 + 2] = 0;
+          sparkleVelocities.push({
+            vx: (Math.random() - 0.5) * 0.12,
+            vy: Math.random() * 0.11 + 0.04,
+            vz: (Math.random() - 0.5) * 0.12,
+            life: 0
+          });
+        }
+        sparkleGeo.setAttribute('position', new THREE.BufferAttribute(sparklePositions, 3));
+        var sparkleMat = new THREE.PointsMaterial({
+          color: 0xffe07d,
+          size: 0.14,
+          transparent: true,
+          opacity: 0.92
+        });
+        var sparklePoints = new THREE.Points(sparkleGeo, sparkleMat);
+        scene.add(sparklePoints);
+
+        function triggerSparkleBurst(originVec) {
+          var posAttr = sparkleGeo.getAttribute('position');
+          for (var i = 0; i < sparkleCount; i++) {
+            posAttr.setXYZ(i, originVec.x, originVec.y, originVec.z);
+            sparkleVelocities[i].vx = (Math.random() - 0.5) * 0.14;
+            sparkleVelocities[i].vy = Math.random() * 0.12 + 0.04;
+            sparkleVelocities[i].vz = (Math.random() - 0.5) * 0.14;
+            sparkleVelocities[i].life = 1.0;
+          }
+          posAttr.needsUpdate = true;
+        }
+
+        function createHeartTexture() {
+          var hc = document.createElement('canvas');
+          hc.width = 128;
+          hc.height = 128;
+          var hctx = hc.getContext('2d');
+          hctx.fillStyle = '#ff6ba8';
+          hctx.beginPath();
+          hctx.moveTo(64, 108);
+          hctx.bezierCurveTo(18, 76, 12, 34, 38, 24);
+          hctx.bezierCurveTo(52, 19, 61, 29, 64, 37);
+          hctx.bezierCurveTo(67, 29, 76, 19, 90, 24);
+          hctx.bezierCurveTo(116, 34, 110, 76, 64, 108);
+          hctx.closePath();
+          hctx.fill();
+          return new THREE.CanvasTexture(hc);
+        }
+
+        var heartTex = createHeartTexture();
+        var floatingHearts = [];
+
+        function spawnFloatingHeart(worldPos) {
+          var mat = new THREE.SpriteMaterial({
+            map: heartTex,
+            transparent: true,
+            opacity: 0.95
+          });
+          var sprite = new THREE.Sprite(mat);
+          sprite.position.set(
+            worldPos.x + (Math.random() - 0.5) * 0.45,
+            worldPos.y + 0.2,
+            worldPos.z + 0.25
+          );
+          sprite.scale.set(0.32, 0.32, 0.32);
+          scene.add(sprite);
+          floatingHearts.push({
+            sprite: sprite,
+            vy: 0.022 + Math.random() * 0.015,
+            vx: (Math.random() - 0.5) * 0.014,
+            life: 1.0
+          });
+        }
+
+        /* G. UNBOXING & CARROT STATE */
+        var bowAnimatingOut = false;
+        var bowProgress = 0;
+
+        var wrapAnimatingOut = false;
+        var wrapProgress = 0;
+
+        var lidOpening = false;
+        var lidProgress = 0;
+
+        var bunnyRevealing = false;
+        var bunnyRevealProgress = 0;
+
+        var bunnyHopTimer = 0;
+        var stageTargetYaw = -0.34;
+        var stageCurrentYaw = -0.34;
+        var stageAngularVelocity = 0;
+
+        var carrotActive = false;
+        var carrotAutoFeed = false;
+        var carrotEatProgress = 0;
+        var isNibbling = false;
+        var nibbleSoundCooldown = 0;
+        var heartSpawnCooldown = 0;
+        var carrotWorldPos = new THREE.Vector3(0, 0.25, 1.45);
+        var bunnyMouthWorldPos = new THREE.Vector3();
+
+        function spawnCarrotInScene() {
+          carrotActive = true;
+          carrotAutoFeed = false;
+          carrotEatProgress = 0;
+          isNibbling = false;
+          carrotGroup.visible = true;
+          carrotGroup.scale.set(1.15, 1.15, 1.15);
+          noseMesh.getWorldPosition(bunnyMouthWorldPos);
+          carrotWorldPos.set(0, Math.max(0.15, bunnyMouthWorldPos.y - 0.58), bunnyMouthWorldPos.z + 0.35);
+          carrotGroup.position.copy(carrotWorldPos);
+          carrotGroup.rotation.set(0.16, 0.22, -0.34);
+          playSoundEffect('hop');
+        }
+
+        function clearCarrot() {
+          carrotActive = false;
+          carrotAutoFeed = false;
+          isNibbling = false;
+          carrotGroup.visible = false;
+        }
+
+        giveCarrotBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (appPhase === 'gift' && currentStep === 3) {
+            spawnCarrotInScene();
+          }
+        });
+
+        function advanceStep1UntieBow() {
+          if (currentStep !== 0 || bowAnimatingOut) return;
+          bowAnimatingOut = true;
+          bowProgress = 0;
+          currentStep = 1;
+          updateGiftInstructionUI();
+          playSoundEffect('untie');
+          triggerSparkleBurst(new THREE.Vector3(0, 1.15, 0.35));
+        }
+
+        function advanceStep2RemoveWrap() {
+          if (currentStep !== 1 || wrapAnimatingOut) return;
+          wrapAnimatingOut = true;
+          wrapProgress = 0;
+          currentStep = 2;
+          updateGiftInstructionUI();
+          playSoundEffect('unwrap');
+          triggerSparkleBurst(new THREE.Vector3(0, 0.3, 0.35));
+        }
+
+        function advanceStep3OpenBox() {
+          if (currentStep !== 2 || lidOpening) return;
+          lidOpening = true;
+          lidProgress = 0;
+          bunnyRevealing = true;
+          bunnyRevealProgress = 0;
+          bunnyGroup.visible = true;
+          currentStep = 3;
+          updateGiftInstructionUI();
+          playSoundEffect('open');
+          triggerSparkleBurst(new THREE.Vector3(0, 0.9, 0.35));
+        }
+
+        function triggerBunnyHop() {
+          bunnyHopTimer = 1.0;
+          playSoundEffect('hop');
+          spawnFloatingHeart(new THREE.Vector3(0, 1.45, 0.8));
+        }
+
+        function resetExperience() {
+          currentStep = 0;
+          bowAnimatingOut = false;
+          bowProgress = 0;
+          bowGroup.visible = true;
+          bowGroup.position.set(0, wrapTopY, 0);
+          bowGroup.rotation.set(0, 0, 0);
+          bowGroup.scale.set(1, 1, 1);
+
+          wrapAnimatingOut = false;
+          wrapProgress = 0;
+          wrapGroup.visible = true;
+          wrapGroup.position.set(0, 0, 0);
+          wrapGroup.rotation.set(0, 0, 0);
+          wrapGroup.scale.set(1, 1, 1);
+
+          lidOpening = false;
+          lidProgress = 0;
+          lidPivot.rotation.set(0, 0, 0);
+
+          bunnyRevealing = false;
+          bunnyRevealProgress = 0;
+          bunnyGroup.visible = false;
+          bunnyGroup.scale.set(0.01, 0.01, 0.01);
+          bunnyGroup.position.set(0, -0.45, 0);
+
+          stageTargetYaw = -0.34;
+          stageCurrentYaw = -0.34;
+          stageAngularVelocity = 0;
+          stageRoot.rotation.y = -0.34;
+          bunnyHopTimer = 0;
+
+          clearCarrot();
+          updateGiftInstructionUI();
+        }
+
+        replayBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          resetExperience();
+        });
+
+        /* H. POINTER, SWIPE & UNIFIED 360 DRAG ROTATION HANDLERS */
+        var raycaster = new THREE.Raycaster();
+        var pointerNDC = new THREE.Vector2();
+        var carrotDragPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -2.2);
+        var planeIntersectPt = new THREE.Vector3();
+
+        var isPointerDown = false;
+        var isDraggingStage = false;
+        var isDraggingCarrot = false;
+        var pointerDownPos = { x: 0, y: 0 };
+        var lastPointerPos = { x: 0, y: 0 };
+        var swipeTriggeredThisGesture = false;
+
+        function getClientXY(e) {
+          if (e.touches && e.touches.length > 0) {
+            return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          }
+          if (e.changedTouches && e.changedTouches.length > 0) {
+            return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+          }
+          return { x: e.clientX || 0, y: e.clientY || 0 };
+        }
+
+        function updatePointerNDC(clientX, clientY) {
+          var rect = renderer.domElement.getBoundingClientRect();
+          pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+          pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+        }
+
+        function onPointerStart(e) {
+          if (appPhase !== 'gift') return;
+          if (e.cancelable) e.preventDefault();
+          var pt = getClientXY(e);
+          isPointerDown = true;
+          swipeTriggeredThisGesture = false;
+          isDraggingStage = false;
+          isDraggingCarrot = false;
+          stageAngularVelocity = 0;
+          pointerDownPos = { x: pt.x, y: pt.y };
+          lastPointerPos = { x: pt.x, y: pt.y };
+
+          if (currentStep === 3 && carrotActive && carrotGroup.visible) {
+            updatePointerNDC(pt.x, pt.y);
+            raycaster.setFromCamera(pointerNDC, camera);
+            var hits = raycaster.intersectObjects(carrotGroup.children, true);
+            if (hits.length > 0) {
+              isDraggingCarrot = true;
+              carrotAutoFeed = false;
+              noseMesh.getWorldPosition(bunnyMouthWorldPos);
+              carrotWorldPos.z = bunnyMouthWorldPos.z + 0.18;
+              carrotGroup.position.z = carrotWorldPos.z;
+              var camDir = new THREE.Vector3();
+              camera.getWorldDirection(camDir);
+              carrotDragPlane.setFromNormalAndCoplanarPoint(camDir.negate(), carrotWorldPos);
+            }
+          }
+        }
+
+        function onPointerMove(e) {
+          if (appPhase !== 'gift' || !isPointerDown) return;
+          if (e.cancelable) e.preventDefault();
+          var pt = getClientXY(e);
+          var dx = pt.x - lastPointerPos.x;
+          lastPointerPos = { x: pt.x, y: pt.y };
+
+          if (currentStep === 3 && isDraggingCarrot && carrotActive) {
+            updatePointerNDC(pt.x, pt.y);
+            raycaster.setFromCamera(pointerNDC, camera);
+            if (raycaster.ray.intersectPlane(carrotDragPlane, planeIntersectPt)) {
+              carrotWorldPos.lerp(planeIntersectPt, 0.65);
+              carrotWorldPos.x = Math.max(-3.2, Math.min(3.2, carrotWorldPos.x));
+              carrotWorldPos.y = Math.max(-0.9, Math.min(3.0, carrotWorldPos.y));
+              carrotGroup.position.copy(carrotWorldPos);
+            }
+            return;
+          }
+
+          var totalDist = Math.hypot(pt.x - pointerDownPos.x, pt.y - pointerDownPos.y);
+
+          if (currentStep === 1 && !swipeTriggeredThisGesture && totalDist > 38) {
+            swipeTriggeredThisGesture = true;
+            advanceStep2RemoveWrap();
+            return;
+          }
+
+          if (!isDraggingCarrot && totalDist > 5 && (currentStep === 0 || currentStep === 2 || currentStep === 3)) {
+            isDraggingStage = true;
+            var deltaYaw = dx * 0.013;
+            stageTargetYaw += deltaYaw;
+            stageAngularVelocity = deltaYaw;
+          }
+        }
+
+        function onPointerEnd(e) {
+          if (appPhase !== 'gift' || !isPointerDown) return;
+          var pt = getClientXY(e);
+          var totalDist = Math.hypot(pt.x - pointerDownPos.x, pt.y - pointerDownPos.y);
+          isPointerDown = false;
+
+          if (isDraggingCarrot) {
+            isDraggingCarrot = false;
+            return;
+          }
+
+          if (isDraggingStage) {
+            isDraggingStage = false;
+            return;
+          }
+
+          if (totalDist < 14 && !swipeTriggeredThisGesture) {
+            if (currentStep === 0) {
+              advanceStep1UntieBow();
+            } else if (currentStep === 2) {
+              advanceStep3OpenBox();
+            } else if (currentStep === 3) {
+              updatePointerNDC(pt.x, pt.y);
+              raycaster.setFromCamera(pointerNDC, camera);
+
+              if (carrotActive && carrotGroup.visible) {
+                var carrotHits = raycaster.intersectObjects(carrotGroup.children, true);
+                if (carrotHits.length > 0) {
+                  carrotAutoFeed = true;
+                  return;
+                }
+              }
+
+              var bunnyHits = raycaster.intersectObjects(bunnySpinGroup.children, true);
+              if (bunnyHits.length > 0) {
+                if (carrotActive && carrotGroup.visible) {
+                  carrotAutoFeed = true;
+                } else {
+                  triggerBunnyHop();
+                }
+              }
+            }
+          }
+        }
+
+        renderer.domElement.addEventListener('mousedown', onPointerStart);
+        window.addEventListener('mousemove', onPointerMove);
+        window.addEventListener('mouseup', onPointerEnd);
+
+        renderer.domElement.addEventListener('touchstart', onPointerStart, { passive: false });
+        window.addEventListener('touchmove', onPointerMove, { passive: false });
+        window.addEventListener('touchend', onPointerEnd, { passive: true });
+
+        window.addEventListener('resize', function () {
+          var w = Math.max(1, container.clientWidth || window.innerWidth);
+          var h = Math.max(1, container.clientHeight || window.innerHeight);
+          var narrow = w < 540;
+          closedCamPos.set(0, 3.05, narrow ? 10.6 : 9.4);
+          openCamPos.set(0, 2.48, narrow ? 7.95 : 7.05);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        });
+
+        /* I. MAIN 3D ANIMATION LOOP */
+        var elapsed = 0;
+        var lastTime = performance.now();
+
+        function animate(now) {
+          requestAnimationFrame(animate);
+          var dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+          lastTime = now;
+          elapsed += dt;
+
+          if (currentStep === 0 && !bowAnimatingOut) {
+            stageRoot.position.y = Math.sin(elapsed * 2.1) * 0.032;
+          } else {
+            stageRoot.position.y = THREE.MathUtils.lerp(stageRoot.position.y, 0, 0.1);
+          }
+
+          if (!isDraggingStage && Math.abs(stageAngularVelocity) > 0.0001) {
+            stageTargetYaw += stageAngularVelocity;
+            stageAngularVelocity *= Math.pow(0.05, dt);
+          }
+          stageCurrentYaw = THREE.MathUtils.lerp(stageCurrentYaw, stageTargetYaw, 0.15);
+          stageRoot.rotation.y = stageCurrentYaw;
+
+          var targetCamPos = currentStep === 3 ? openCamPos : closedCamPos;
+          var targetLookAt = currentStep === 3 ? openLookAt : closedLookAt;
+          currentCamPos.lerp(targetCamPos, 1 - Math.pow(0.002, dt));
+          currentLookAt.lerp(targetLookAt, 1 - Math.pow(0.002, dt));
+          camera.position.copy(currentCamPos);
+          camera.lookAt(currentLookAt);
+
+          if (bowAnimatingOut) {
+            bowProgress = Math.min(1, bowProgress + dt * 1.45);
+            var easeOut = 1 - Math.pow(1 - bowProgress, 3);
+            bowGroup.position.y = wrapTopY + easeOut * 2.2;
+            bowGroup.position.x = easeOut * 1.35;
+            bowGroup.rotation.z = -easeOut * 0.85;
+            bowGroup.rotation.x = easeOut * 0.45;
+            var s = Math.max(0.001, 1 - easeOut);
+            bowGroup.scale.set(s, s, s);
+            if (bowProgress >= 1) {
+              bowAnimatingOut = false;
+              bowGroup.visible = false;
+            }
+          }
+
+          if (wrapAnimatingOut) {
+            wrapProgress = Math.min(1, wrapProgress + dt * 1.3);
+            var easeWrap = 1 - Math.pow(1 - wrapProgress, 2.5);
+            wrapGroup.position.x = -easeWrap * 2.6;
+            wrapGroup.position.y = -easeWrap * 0.55;
+            wrapGroup.position.z = easeWrap * 0.9;
+            wrapGroup.rotation.z = easeWrap * 0.65;
+            wrapGroup.rotation.y = -easeWrap * 0.55;
+            var shrink = Math.max(0.001, 1 - easeWrap * 0.78);
+            wrapGroup.scale.set(shrink, shrink, shrink);
+            if (wrapProgress >= 1) {
+              wrapAnimatingOut = false;
+              wrapGroup.visible = false;
+            }
+          }
+
+          if (lidOpening) {
+            lidProgress = Math.min(1, lidProgress + dt * 1.35);
+            var easeLid = 1 - Math.pow(1 - lidProgress, 3);
+            lidPivot.rotation.x = -easeLid * (Math.PI * 0.64);
+            if (lidProgress >= 1) {
+              lidOpening = false;
+            }
+          }
+
+          if (bunnyRevealing) {
+            bunnyRevealProgress = Math.min(1, bunnyRevealProgress + dt * 1.3);
+            var springEase = 1 - Math.pow(1 - bunnyRevealProgress, 3);
+            var popScale = 0.01 + springEase * 1.24;
+            bunnyGroup.scale.set(popScale, popScale, popScale);
+            bunnyGroup.position.y = THREE.MathUtils.lerp(-0.45, -0.42, springEase);
+            if (bunnyRevealProgress >= 1) {
+              bunnyRevealing = false;
+            }
+          }
+
+          if (bunnyGroup.visible) {
+            var hopOffset = 0;
+            if (bunnyHopTimer > 0) {
+              bunnyHopTimer = Math.max(0, bunnyHopTimer - dt * 1.65);
+              hopOffset = Math.sin((1 - bunnyHopTimer) * Math.PI) * 0.42;
+            }
+
+            var idleBob = Math.sin(elapsed * 2.8) * 0.035;
+
+            if (isNibbling) {
+              var nibbleBob = Math.abs(Math.sin(elapsed * 18)) * 0.11;
+              headGroup.rotation.x = 0.18 + Math.sin(elapsed * 16) * 0.14;
+              headGroup.rotation.z = Math.sin(elapsed * 12) * 0.08;
+              bunnyBodyPivot.position.y = hopOffset + idleBob + nibbleBob * 0.4;
+              leftEarPivot.rotation.z = 0.28 + Math.sin(elapsed * 15) * 0.16;
+              rightEarPivot.rotation.z = -0.28 - Math.sin(elapsed * 15) * 0.16;
+              tailPivot.rotation.x = Math.sin(elapsed * 20) * 0.35;
+              noseMesh.scale.set(
+                1.25 + Math.sin(elapsed * 22) * 0.18,
+                0.85 + Math.cos(elapsed * 22) * 0.14,
+                0.85
+              );
+            } else {
+              headGroup.rotation.x = THREE.MathUtils.lerp(headGroup.rotation.x, Math.sin(elapsed * 1.9) * 0.04, 0.12);
+              headGroup.rotation.z = THREE.MathUtils.lerp(headGroup.rotation.z, Math.sin(elapsed * 1.4) * 0.05, 0.12);
+              bunnyBodyPivot.position.y = hopOffset + idleBob;
+              leftEarPivot.rotation.z = 0.24 + Math.sin(elapsed * 2.4) * 0.07;
+              rightEarPivot.rotation.z = -0.24 - Math.sin(elapsed * 2.4 + 0.6) * 0.07;
+              tailPivot.rotation.x = Math.sin(elapsed * 4.5) * 0.1;
+              noseMesh.scale.set(1.25, 0.85, 0.85);
+            }
+          }
+
+          if (carrotActive && carrotGroup.visible && bunnyGroup.visible) {
+            noseMesh.getWorldPosition(bunnyMouthWorldPos);
+            var targetMouthPt = new THREE.Vector3(
+              bunnyMouthWorldPos.x,
+              bunnyMouthWorldPos.y - 0.05,
+              bunnyMouthWorldPos.z + 0.16
+            );
+
+            if (carrotAutoFeed && !isDraggingCarrot) {
+              carrotWorldPos.lerp(targetMouthPt, 0.14);
+              carrotGroup.position.copy(carrotWorldPos);
+            }
+
+            var xyDist = Math.hypot(
+              carrotWorldPos.x - bunnyMouthWorldPos.x,
+              carrotWorldPos.y - bunnyMouthWorldPos.y
+            );
+            var distToMouth = carrotWorldPos.distanceTo(bunnyMouthWorldPos);
+
+            if ((xyDist < 1.15 || distToMouth < 1.45) && !isDraggingCarrot) {
+              carrotWorldPos.lerp(targetMouthPt, 0.12);
+              carrotGroup.position.copy(carrotWorldPos);
+            }
+
+            if (xyDist < 1.05 || distToMouth < 1.35) {
+              isNibbling = true;
+              carrotEatProgress += dt * 0.48;
+              nibbleSoundCooldown -= dt;
+              if (nibbleSoundCooldown <= 0) {
+                nibbleSoundCooldown = 0.24;
+                playSoundEffect('nibble');
+              }
+              heartSpawnCooldown -= dt;
+              if (heartSpawnCooldown <= 0) {
+                heartSpawnCooldown = 0.32;
+                spawnFloatingHeart(bunnyMouthWorldPos);
+              }
+
+              var eatScale = Math.max(0.25, 1.15 * (1 - carrotEatProgress * 0.72));
+              carrotGroup.scale.set(eatScale, eatScale, eatScale);
+
+              if (carrotEatProgress >= 1) {
+                clearCarrot();
+                triggerBunnyHop();
+              }
+            } else {
+              isNibbling = false;
+              carrotGroup.position.copy(carrotWorldPos);
+              if (!isDraggingCarrot && !carrotAutoFeed) {
+                carrotGroup.position.y += Math.sin(elapsed * 3.4) * 0.025;
+              }
+            }
+          }
+
+          var spAttr = sparkleGeo.getAttribute('position');
+          var anySparkle = false;
+          for (var spIdx = 0; spIdx < sparkleCount; spIdx++) {
+            var v = sparkleVelocities[spIdx];
+            if (v.life > 0) {
+              anySparkle = true;
+              v.life -= dt * 1.25;
+              var nx = spAttr.getX(spIdx) + v.vx;
+              var ny = spAttr.getY(spIdx) + v.vy;
+              var nz = spAttr.getZ(spIdx) + v.vz;
+              v.vy -= 0.0022;
+              spAttr.setXYZ(spIdx, nx, ny, nz);
+              if (v.life <= 0) {
+                spAttr.setXYZ(spIdx, 0, -20, 0);
+              }
+            }
+          }
+          if (anySparkle) {
+            spAttr.needsUpdate = true;
+          }
+
+          for (var hIdx = floatingHearts.length - 1; hIdx >= 0; hIdx--) {
+            var h = floatingHearts[hIdx];
+            h.life -= dt * 0.85;
+            h.sprite.position.y += h.vy;
+            h.sprite.position.x += h.vx;
+            h.sprite.material.opacity = Math.max(0, h.life);
+            if (h.life <= 0) {
+              scene.remove(h.sprite);
+              h.sprite.material.dispose();
+              floatingHearts.splice(hIdx, 1);
+            }
+          }
+
+          renderer.render(scene, camera);
+        }
+
+        requestAnimationFrame(animate);
+        return true;
+      }
+
+      /* -------------------------------------------------------
+         7. FALLBACK 2D CANVAS RENDERER (IF WEBGL IS UNAVAILABLE)
+         ------------------------------------------------------- */
+      function initFallback2D() {
+        if (!fallbackCanvas) return;
+        container.classList.add('hidden');
+        fallbackCanvas.classList.remove('hidden');
+
+        var ctx = fallbackCanvas.getContext('2d');
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        var carrot2D = null;
+        var draggingCarrot2D = false;
+
+        function resize() {
+          w = window.innerWidth;
+          h = window.innerHeight;
+          fallbackCanvas.width = w;
+          fallbackCanvas.height = h;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        giveCarrotBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (appPhase === 'gift' && currentStep === 3) {
+            carrot2D = { x: w * 0.5, y: h * 0.68, eaten: 0 };
+            playSoundEffect('hop');
+          }
+        });
+
+        fallbackCanvas.addEventListener('pointerdown', function (e) {
+          if (appPhase !== 'gift') return;
+          if (currentStep === 3 && carrot2D) {
+            var dist = Math.hypot(e.clientX - carrot2D.x, e.clientY - carrot2D.y);
+            if (dist < 65) {
+              draggingCarrot2D = true;
+              return;
+            }
+          }
+          if (currentStep === 0) {
+            currentStep = 1;
+            updateGiftInstructionUI();
+            playSoundEffect('untie');
+          } else if (currentStep === 1) {
+            currentStep = 2;
+            updateGiftInstructionUI();
+            playSoundEffect('unwrap');
+          } else if (currentStep === 2) {
+            currentStep = 3;
+            updateGiftInstructionUI();
+            playSoundEffect('open');
+          } else if (currentStep === 3) {
+            playSoundEffect('hop');
+          }
+        });
+
+        window.addEventListener('pointermove', function (e) {
+          if (draggingCarrot2D && carrot2D) {
+            carrot2D.x = e.clientX;
+            carrot2D.y = e.clientY;
+            var bunnyY = h * 0.45;
+            if (Math.hypot(carrot2D.x - w * 0.5, carrot2D.y - bunnyY) < 95) {
+              carrot2D.eaten += 0.04;
+              if (carrot2D.eaten >= 1) {
+                carrot2D = null;
+                draggingCarrot2D = false;
+                playSoundEffect('hop');
+              }
+            }
+          }
+        });
+
+        window.addEventListener('pointerup', function () {
+          draggingCarrot2D = false;
+        });
+
+        replayBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          currentStep = 0;
+          carrot2D = null;
+          updateGiftInstructionUI();
+        });
+
+        function render2D() {
+          ctx.clearRect(0, 0, w, h);
+          var cx = w * 0.5;
+          var cy = h * 0.52;
+          var boxSize = Math.min(w, h) * (currentStep === 3 ? 0.34 : 0.26);
+
+          if (currentStep < 3) {
+            ctx.fillStyle = currentStep >= 1 ? '#8f0d1c' : '#0c4f2d';
+            ctx.fillRect(cx - boxSize / 2, cy - boxSize * 0.35, boxSize, boxSize * 0.72);
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(cx - boxSize / 2, cy - boxSize * 0.35, boxSize, boxSize * 0.72);
+
+            if (currentStep === 0) {
+              ctx.fillStyle = '#fff9eb';
+              ctx.fillRect(cx - 58, cy - 22, 116, 44);
+              ctx.strokeStyle = '#c99626';
+              ctx.strokeRect(cx - 58, cy - 22, 116, 44);
+              ctx.fillStyle = '#5c141d';
+              ctx.font = 'italic 24px "Great Vibes", cursive, Georgia, serif';
+              ctx.textAlign = 'center';
+              ctx.fillText('For Niveya', cx, cy + 8);
+            }
+          } else {
+            ctx.fillStyle = '#fffaf5';
+            ctx.beginPath();
+            ctx.ellipse(cx - 22, cy - 82, 15, 44, -0.2, 0, Math.PI * 2);
+            ctx.ellipse(cx + 22, cy - 82, 15, 44, 0.2, 0, Math.PI * 2);
+            ctx.arc(cx, cy + 16, 48, 0, Math.PI * 2);
+            ctx.arc(cx, cy - 36, 38, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ff7eb3';
+            ctx.beginPath();
+            ctx.ellipse(cx - 14, cy + 2, 14, 8, 0.2, 0, Math.PI * 2);
+            ctx.ellipse(cx + 14, cy + 2, 14, 8, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#1d1318';
+            ctx.beginPath();
+            ctx.arc(cx - 13, cy - 40, 5, 0, Math.PI * 2);
+            ctx.arc(cx + 13, cy - 40, 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (carrot2D) {
+            var scale = Math.max(0.2, 1 - carrot2D.eaten);
+            ctx.save();
+            ctx.translate(carrot2D.x, carrot2D.y);
+            ctx.scale(scale, scale);
+            ctx.fillStyle = '#24a148';
+            ctx.beginPath();
+            ctx.moveTo(0, -24);
+            ctx.lineTo(-10, -44);
+            ctx.lineTo(0, -34);
+            ctx.lineTo(10, -44);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#f97316';
+            ctx.beginPath();
+            ctx.moveTo(-14, -24);
+            ctx.lineTo(14, -24);
+            ctx.lineTo(0, 28);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+
+          requestAnimationFrame(render2D);
+        }
+
+        requestAnimationFrame(render2D);
+      }
+    })();
+  </script>
+</body>
+</html>
